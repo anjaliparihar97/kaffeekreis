@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Veranstaltungen{% endblock %}
+{% block content %}
+<h1>Veranstaltungen in den nächsten 7 Tagen</h1>
+
+<form method="get" action="/veranstaltungen" class="inline-form no-print">
+  <label for="interesse">Nur anzeigen für:</label>
+  <select id="interesse" name="interesse" onchange="this.form.submit()">
+    <option value="">Alle Interessen</option>
+    {% for key, label in INTERESTS.items() %}
+    <option value="{{ key }}" {% if interesse == key %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <noscript><button type="submit" class="button">Anzeigen</button></noscript>
+  <button type="button" class="button" onclick="window.print()">Ausdrucken</button>
+</form>
+
+{% if not by_day %}
+<p class="lead">In den nächsten 7 Tagen sind keine Veranstaltungen eingetragen.</p>
+{% endif %}
+
+{% for day, items in by_day.items() %}
+<section class="day">
+  <h2>{{ day }}</h2>
+  {% for e in items %}
+  <article class="event">
+    <h3>{% if e.time %}{{ e.time }} Uhr – {% endif %}{{ e.title }}</h3>
+    <p><strong>Ort:</strong> {{ e.place }}{% if e.area %} ({{ e.area }}){% endif %}
+       · <strong>Kosten:</strong> {{ e.cost }}</p>
+    {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Kaffeekreis{% endblock %} · Kaffeekreis</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <header class="site-header no-print">
+    <a class="brand" href="/">☕ Kaffeekreis</a>
+    <nav aria-label="Hauptmenü">
+      <a href="/veranstaltungen">Veranstaltungen</a>
+      <a href="/kreis">Meine Gruppe</a>
+      <a href="/anmelden">Anmelden</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="no-print">
+    Kaffeekreis – Gemeinsam statt einsam. Treffen finden immer an öffentlichen Orten statt.
+    Niemand aus Ihrer Gruppe wird Sie jemals um Geld bitten.
+  </footer>
+</body>
+</html>

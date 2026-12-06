@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Daten gelöscht{% endblock %}
+{% block content %}
+{% if deleted %}
+<h1>Ihre Daten wurden gelöscht</h1>
+<p class="lead">Alle Ihre Angaben sind entfernt. Sie sind jederzeit wieder herzlich willkommen.</p>
+{% else %}
+<h1>Nichts gefunden</h1>
+<p class="lead">Zu diesem Code gibt es keine gespeicherten Daten.</p>
+{% endif %}
+<p><a class="button" href="/">Zur Startseite</a></p>
+{% endblock %}

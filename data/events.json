@@ -1,0 +1,12 @@
+[
+  {"in_days": 0, "time": "15:00", "title": "Offener Kaffeenachmittag", "place": "Gemeindehaus", "area": "Innenstadt", "interests": ["sprachen", "kochen"], "cost": "kostenlos", "description": "Kaffee, Kuchen und gute Gespräche. Neue Gäste sind herzlich willkommen."},
+  {"in_days": 1, "time": "10:00", "title": "Gemeinsamer Spaziergang am Wasser", "place": "Treffpunkt am Hafen", "area": "Nord", "interests": ["spaziergang", "sport"], "cost": "kostenlos", "description": "Gemütliches Tempo, etwa 45 Minuten. Bänke zum Ausruhen unterwegs."},
+  {"in_days": 1, "time": "14:30", "title": "Skat- und Rommé-Runde", "place": "Seniorentreff", "area": "Süd", "interests": ["karten"], "cost": "1 € für Getränke", "description": "Anfänger und Erfahrene spielen gemeinsam."},
+  {"in_days": 2, "time": "10:30", "title": "Lesekreis", "place": "Stadtbibliothek", "area": "Innenstadt", "interests": ["lesen", "geschichte"], "cost": "kostenlos", "description": "Wir sprechen über kurze Geschichten. Das Buch wird gestellt."},
+  {"in_days": 3, "time": "15:00", "title": "Offenes Singen", "place": "Gemeindehaus", "area": "West", "interests": ["musik"], "cost": "kostenlos", "description": "Bekannte Volkslieder und Schlager. Liedtexte in großer Schrift liegen bereit."},
+  {"in_days": 3, "time": "10:00", "title": "Stricken und Häkeln", "place": "Café am Markt", "area": "Innenstadt", "interests": ["handarbeit"], "cost": "Verzehr", "description": "Bringen Sie Ihr aktuelles Projekt mit."},
+  {"in_days": 4, "time": "11:00", "title": "Sitzgymnastik", "place": "Sporthalle", "area": "Ost", "interests": ["sport"], "cost": "2 €", "description": "Sanfte Bewegung im Sitzen, auch mit Rollator gut möglich."},
+  {"in_days": 5, "time": "14:00", "title": "Gemeinschaftsgarten: Herbstarbeiten", "place": "Gemeinschaftsgarten", "area": "Ost", "interests": ["garten"], "cost": "kostenlos", "description": "Leichte Arbeiten, danach Tee im Gartenhaus."},
+  {"in_days": 5, "time": "15:30", "title": "Erzählcafé: Unsere Stadt früher", "place": "Heimatmuseum", "area": "Innenstadt", "interests": ["geschichte", "sprachen"], "cost": "kostenlos", "description": "Bringen Sie gern alte Fotos mit."},
+  {"in_days": 6, "time": "11:00", "title": "Gemeinsam kochen: Eintopf", "place": "Nachbarschaftszentrum", "area": "Nord", "interests": ["kochen"], "cost": "3 € für Zutaten", "description": "Wir kochen zusammen und essen anschließend gemeinsam."}
+]

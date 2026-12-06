@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Meine Gruppe{% endblock %}
+{% block content %}
+<h1>Hallo {{ member.first_name }}!</h1>
+
+{% if not circle %}
+<div class="card">
+  <h2>Ihre Gruppe wird noch gebildet</h2>
+  <p>Wir warten noch auf weitere Personen mit ähnlichen Interessen in Ihrer Nähe.
+  Schauen Sie bald wieder vorbei.</p>
+</div>
+{% else %}
+<div class="card">
+  <h2>{{ circle.name }}</h2>
+  <p class="lead">Vorschlag: Treffen am <strong>{{ DAYS[circle.meeting_day] }}</strong>
+  an einem öffentlichen Ort, zum Beispiel in einem Café oder in der Bibliothek.</p>
+  <p><strong>Warum diese Gruppe?</strong></p>
+  <ul>{% for r in circle.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+</div>
+
+<div class="card">
+  <h2>Wer ist dabei – und wie geht es allen heute?</h2>
+  <ul class="members">
+    {% for m in circle.members %}
+    <li>
+      <span>{{ m.first_name }} <small>({{ m.area }})</small></span>
+      {% if m.id in okay_today %}<span class="status ok">✔ hat sich heute gemeldet</span>
+      {% else %}<span class="status open">noch keine Meldung</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="post" action="/checkin" class="card">
+  <input type="hidden" name="code" value="{{ code }}">
+  <button type="submit" class="button ok">✔ Heute geht es mir gut</button>
+</form>
+
+<details class="card no-print">
+  <summary>Meine Daten löschen</summary>
+  <p>Wenn Sie nicht mehr mitmachen möchten, löschen wir alle Ihre Angaben sofort.</p>
+  <form method="post" action="/loeschen">
+    <input type="hidden" name="code" value="{{ code }}">
+    <button type="submit" class="button danger">Ja, alle meine Daten löschen</button>
+  </form>
+</details>
+{% endblock %}

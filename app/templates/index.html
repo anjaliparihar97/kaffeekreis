@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Willkommen{% endblock %}
+{% block content %}
+<h1>Willkommen beim Kaffeekreis</h1>
+<p class="lead">Lernen Sie Menschen in Ihrer Nähe kennen, die Ihre Interessen teilen.
+Wir bilden kleine Gruppen von 3 bis 6 Personen, die sich regelmäßig treffen.</p>
+
+<div class="big-actions">
+  <a class="button" href="/anmelden">Neu hier? Jetzt anmelden</a>
+  <a class="button" href="/veranstaltungen">Veranstaltungen diese Woche</a>
+  <a class="button" href="/kreis">Meine Gruppe ansehen</a>
+</div>
+
+<section class="card">
+  <h2>Heute geht es mir gut</h2>
+  <p>Geben Sie Ihren persönlichen Code ein und drücken Sie den Knopf.
+  So weiß Ihre Gruppe, dass alles in Ordnung ist.</p>
+  <form method="post" action="/checkin" class="inline-form">
+    <label for="code">Ihr Code</label>
+    <input id="code" name="code" autocomplete="off" required maxlength="10" placeholder="z. B. K7MP4Q">
+    <button type="submit" class="button ok">✔ Mir geht es gut</button>
+  </form>
+</section>
+{% endblock %}

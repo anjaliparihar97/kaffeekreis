@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Danke{% endblock %}
+{% block content %}
+<h1>Danke, {{ member.first_name }}!</h1>
+{% if first_time %}
+<p class="lead">Schön, dass es Ihnen gut geht. Ihre Gruppe sieht jetzt Ihre Meldung.</p>
+{% else %}
+<p class="lead">Sie haben sich heute schon gemeldet. Alles ist gespeichert.</p>
+{% endif %}
+<p><a class="button" href="/kreis?code={{ member.code }}">Zu meiner Gruppe</a></p>
+{% endblock %}

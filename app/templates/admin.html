@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Organisation{% endblock %}
+{% block content %}
+<h1>Organisation</h1>
+
+{% if formed >= 0 %}
+<div class="card notice" role="status">{{ formed }} neue Gruppe(n) gebildet.</div>
+{% endif %}
+
+<div class="stats">
+  <div><span>{{ counts.members }}</span>Mitglieder</div>
+  <div><span>{{ counts.unassigned }}</span>ohne Gruppe</div>
+  <div><span>{{ counts.circles }}</span>Gruppen</div>
+  <div><span>{{ counts.events }}</span>Veranstaltungen</div>
+</div>
+
+<form method="post" action="/admin/gruppen-bilden" class="card">
+  <input type="hidden" name="token" value="{{ token }}">
+  <p>Bildet Gruppen für alle Mitglieder, die noch keine Gruppe haben.
+  Wer noch nicht passt, wartet auf weitere Anmeldungen.</p>
+  <button type="submit" class="button">Gruppen jetzt bilden</button>
+</form>
+
+<div class="card">
+  <h2>Heute noch nicht gemeldet</h2>
+  {% if missing %}
+  <p>Bitte bei Bedarf freundlich nachfragen.</p>
+  <table>
+    <thead><tr><th>Name</th><th>Gruppe</th><th>Kontakt</th></tr></thead>
+    <tbody>
+    {% for m in missing %}
+      <tr><td>{{ m.first_name }}</td><td>{{ m.circle }}</td><td>{{ m.contact or "–" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>Alle Mitglieder in Gruppen haben sich heute gemeldet.</p>{% endif %}
+</div>
+
+<div class="card">
+  <h2>Gruppen</h2>
+  {% if circles %}
+  <table>
+    <thead><tr><th>Name</th><th>Tag</th><th>Personen</th><th>Warum</th></tr></thead>
+    <tbody>
+    {% for c in circles %}
+      <tr><td>{{ c.name }}</td><td>{{ DAYS[c.meeting_day] }}</td><td>{{ c.size }}</td>
+          <td>{{ c.reasons | join("; ") }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>Noch keine Gruppen.</p>{% endif %}
+</div>
+{% endblock %}

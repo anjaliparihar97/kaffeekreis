@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Anmelden{% endblock %}
+{% block content %}
+<h1>Anmelden</h1>
+<p class="lead">Das dauert nur wenige Minuten. Wir fragen nicht nach Ihrer Adresse.</p>
+
+{% if errors %}
+<div class="errors" role="alert">
+  <p><strong>Bitte prüfen Sie noch Folgendes:</strong></p>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<form method="post" action="/anmelden" class="form">
+  <div class="field">
+    <label for="first_name">1. Ihr Vorname</label>
+    <input id="first_name" name="first_name" maxlength="40" required value="{{ form.first_name or '' }}">
+  </div>
+
+  <div class="field">
+    <label for="area">2. In welchem Stadtteil wohnen Sie?</label>
+    <select id="area" name="area" required>
+      <option value="">Bitte wählen</option>
+      {% for a in AREAS %}
+      <option value="{{ a }}" {% if form.area == a %}selected{% endif %}>{{ a }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <fieldset class="field">
+    <legend>3. Was machen Sie gern? (mehrere möglich)</legend>
+    <div class="choices">
+      {% for key, label in INTERESTS.items() %}
+      <label class="choice"><input type="checkbox" name="interests" value="{{ key }}"
+        {% if key in (form.interests or []) %}checked{% endif %}> {{ label }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>4. An welchen Tagen haben Sie Zeit?</legend>
+    <div class="choices">
+      {% for key, label in DAYS.items() %}
+      <label class="choice"><input type="checkbox" name="days" value="{{ key }}"
+        {% if key in (form.days or []) %}checked{% endif %}> {{ label }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>5. Zu welcher Tageszeit? (freiwillig)</legend>
+    <div class="choices">
+      {% for key, label in TIMES.items() %}
+      <label class="choice"><input type="checkbox" name="times" value="{{ key }}"
+        {% if key in (form.times or []) %}checked{% endif %}> {{ label }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="contact">6. Telefon oder E-Mail (freiwillig, nur für das Organisationsteam)</label>
+    <input id="contact" name="contact" maxlength="80" value="{{ form.contact or '' }}">
+  </div>
+
+  <label class="choice consent">
+    <input type="checkbox" name="consent" value="ja" {% if form.consent %}checked{% endif %} required>
+    Ich bin einverstanden, dass meine Angaben gespeichert werden, um eine passende Gruppe zu finden.
+    Ich kann sie jederzeit löschen lassen.
+  </label>
+
+  <button type="submit" class="button">Anmeldung absenden</button>
+</form>
+{% endblock %}

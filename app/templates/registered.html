@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Angemeldet{% endblock %}
+{% block content %}
+<h1>Herzlich willkommen, {{ first_name }}!</h1>
+<p class="lead">Ihre Anmeldung hat geklappt. Das ist Ihr persönlicher Code:</p>
+<p class="code-box" aria-label="Ihr Code">{{ code }}</p>
+<p><strong>Bitte schreiben Sie diesen Code auf</strong> und bewahren Sie ihn gut auf.
+Mit dem Code sehen Sie Ihre Gruppe und können sich täglich melden.</p>
+<p>Sobald genug passende Personen angemeldet sind, bilden wir Ihre Gruppe.
+Schauen Sie in ein paar Tagen unter „Meine Gruppe“ nach.</p>
+<p class="no-print"><button class="button" onclick="window.print()">Code ausdrucken</button></p>
+{% endblock %}

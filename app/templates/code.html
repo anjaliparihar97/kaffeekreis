@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if error %}<div class="errors" role="alert"><p>{{ error }}</p></div>{% endif %}
+{% set fname = field or "code" %}
+<form method="get" action="{{ target }}" class="inline-form">
+  <label for="{{ fname }}">{% if fname == "token" %}Zugangscode für Organisatoren{% else %}Ihr persönlicher Code{% endif %}</label>
+  <input id="{{ fname }}" name="{{ fname }}" autocomplete="off" required
+         {% if fname == "token" %}type="password"{% else %}maxlength="10"{% endif %}>
+  <button type="submit" class="button">Weiter</button>
+</form>
+{% endblock %}
